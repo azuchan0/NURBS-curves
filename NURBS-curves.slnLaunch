@@ -1,9 +1,9 @@
 [
   {
-    "Name": "Launch with DX11",
+    "Name": "Launch with DX12",
     "Projects": [
       {
-        "Path": "Render\Render.vcxproj",
+        "Path": "DX12 Renderer\\DX12 Renderer.vcxproj",
         "Action": "Start"
       }
     ]
@@ -12,7 +12,7 @@
     "Name": "Launch with OpenGL",
     "Projects": [
       {
-        "Path": "Renderer OpenGL\Renderer OpenGL.vcxproj",
+        "Path": "OpenGL Renderer\\OpenGL Renderer.vcxproj",
         "Action": "Start"
       }
     ]
