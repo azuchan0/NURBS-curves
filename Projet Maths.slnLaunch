@@ -1,0 +1,20 @@
+[
+  {
+    "Name": "Launch with DX11",
+    "Projects": [
+      {
+        "Path": "Render\Render.vcxproj",
+        "Action": "Start"
+      }
+    ]
+  },
+  {
+    "Name": "Launch with OpenGL",
+    "Projects": [
+      {
+        "Path": "Renderer OpenGL\Renderer OpenGL.vcxproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

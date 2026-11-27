@@ -1,0 +1,13 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Projet Maths/Projet Maths.vcxproj" Id="0c6bae0a-ec0d-442e-b6ae-9ad3f1a7de92" />
+  <Project Path="Render/Render.vcxproj" Id="3717af4f-85e1-4e0c-82b4-2f15c0828b54">
+    <BuildDependency Project="Projet Maths/Projet Maths.vcxproj" />
+  </Project>
+  <Project Path="Renderer OpenGL/Renderer OpenGL.vcxproj" Id="b190847d-822d-4965-8045-35db57e12088">
+    <BuildDependency Project="Projet Maths/Projet Maths.vcxproj" />
+  </Project>
+</Solution>
