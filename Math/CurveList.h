@@ -4,6 +4,8 @@
 
 struct BezierCurve {
 	std::vector<glm::vec2> controlPoints;   // control points of the curve
+	int continuity = -1;                     // join with the previous curve: -1 none, 0 = C0, 1 = C1, 2 = C2
+	int closure = -1;                        // closed curve: -1 open, 0 = C0 (Pn = P0), 1 = C1, 2 = C2
 };
 
 struct CurveNode {

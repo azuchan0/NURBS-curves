@@ -21,10 +21,14 @@
   <ItemGroup>
     <ClInclude Include="Bezier.h" />
     <ClInclude Include="CurveList.h" />
+    <ClInclude Include="Transform2D.h" />
+    <ClInclude Include="Polygon2D.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Bezier.cpp" />
     <ClCompile Include="CurveList.cpp" />
+    <ClCompile Include="Transform2D.cpp" />
+    <ClCompile Include="Polygon2D.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>

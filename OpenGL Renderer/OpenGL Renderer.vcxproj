@@ -150,9 +150,14 @@
   <ItemGroup>
     <ClCompile Include="app.cpp" />
     <ClCompile Include="LineRenderer.cpp" />
+    <ClCompile Include="Cursors.cpp" />
+    <ClCompile Include="Gizmo.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="LineRenderer.h" />
+    <ClInclude Include="Camera2D.h" />
+    <ClInclude Include="Cursors.h" />
+    <ClInclude Include="Gizmo.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

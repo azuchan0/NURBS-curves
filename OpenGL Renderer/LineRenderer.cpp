@@ -35,6 +35,7 @@ bool LineRenderer::Init() {
 	m_colorLoc = glGetUniformLocation(m_program, "uColor");
 	glGenVertexArrays(1, &m_vao);
 	glGenBuffers(1, &m_vbo);
+	glPointSize(7.0f);   // GL_POINTS are 1 pixel by default: too small to see and click
 	return true;
 }
 
