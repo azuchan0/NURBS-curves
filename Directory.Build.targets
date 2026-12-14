@@ -1,0 +1,11 @@
+<Project>
+  <Target Name="CopyLocalVcpkgDlls" AfterTargets="Build" Condition="'$(Platform)' == 'x64' AND '$(ConfigurationType)' == 'Application'">
+    <ItemGroup Condition="'$(Configuration)' == 'Debug' AND Exists('$(LocalVcpkgDir)debug\bin\')">
+      <_LocalVcpkgDlls Include="$(LocalVcpkgDir)debug\bin\*.dll" />
+    </ItemGroup>
+    <ItemGroup Condition="'$(Configuration)' == 'Release' AND Exists('$(LocalVcpkgDir)bin\')">
+      <_LocalVcpkgDlls Include="$(LocalVcpkgDir)bin\*.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_LocalVcpkgDlls)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" Condition="'@(_LocalVcpkgDlls)' != ''" />
+  </Target>
+</Project>

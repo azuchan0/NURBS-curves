@@ -1,6 +1,7 @@
 #include "Bezier.h"
 #include <cmath>
 #include <algorithm>
+#include <chrono>
 #include <glm/glm.hpp>
 #include "Polygon2D.h"
 
@@ -145,4 +146,63 @@ std::vector<glm::vec2> Bezier::Intersect(const std::vector<glm::vec2>& a, const 
 	int budget = 20000;
 	IntersectRecursive(a, b, tolerance, 0, budget, out);
 	return out;
+}
+
+int BezierCurve::EffectiveDegree() const
+{
+	int m = static_cast<int>(controlPoints.size());
+	return std::max(1, m - 1);
+}
+
+void BezierCurve::SyncParameters()
+{
+	degree = EffectiveDegree();
+	knotMode = KnotMode::Clamped;
+	BSplineCurve::SyncParameters();
+}
+
+std::vector<glm::vec2> BezierCurve::Evaluate(int numPoints)
+{
+	SyncParameters();
+	if (controlPoints.size() < 2 || numPoints < 2) {
+		m_cachedCurve.clear();
+		m_cachedParams.clear();
+		m_cacheValid = false;
+		return {};
+	}
+
+	if (evalMethod == BezierEvalMethod::CoxDeBoor) {
+		return NurbsCurve::Evaluate(numPoints);
+	}
+
+	auto t0 = std::chrono::high_resolution_clock::now();
+	m_cachedCurve = (evalMethod == BezierEvalMethod::Casteljau)
+		? Bezier::computeCasteljauCurve(controlPoints, numPoints)
+		: Bezier::computeBezierCurve(controlPoints, numPoints);
+	auto t1 = std::chrono::high_resolution_clock::now();
+
+	m_cachedParams.resize(numPoints);
+	for (int i = 0; i < numPoints; ++i)
+		m_cachedParams[i] = static_cast<double>(i) / (numPoints - 1);
+
+	m_cachedNumPoints = numPoints;
+	m_cachedDegree = EffectiveDegree();
+	m_cachedCtrlCount = controlPoints.size();
+	m_cacheValid = true;
+
+	m_lastStats.spanStart = m_cachedDegree;
+	m_lastStats.spanEnd = m_cachedDegree;
+	m_lastStats.sampleStart = 0;
+	m_lastStats.sampleEnd = numPoints - 1;
+	m_lastStats.updatedSamples = numPoints;
+	m_lastStats.totalSamples = numPoints;
+	m_lastStats.microseconds = std::chrono::duration<double, std::micro>(t1 - t0).count();
+	m_lastStats.wasPartial = false;
+
+	return m_cachedCurve;
+}
+
+bool BezierCurve::IsClosed() const
+{
+	return (closure >= 0 && controlPoints.size() >= 3) || NurbsCurve::IsClosed();
 }

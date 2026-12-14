@@ -10,4 +10,7 @@
   <Project Path="OpenGL Renderer/OpenGL Renderer.vcxproj" Id="b190847d-822d-4965-8045-35db57e12088">
     <BuildDependency Project="Math/Math.vcxproj" />
   </Project>
+  <Project Path="Tests/Tests.vcxproj" Id="7a9e6a41-3d2b-4c5e-9f18-8b2d5a4f7c11">
+    <BuildDependency Project="Math/Math.vcxproj" />
+  </Project>
 </Solution>

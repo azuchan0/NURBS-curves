@@ -20,13 +20,19 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Bezier.h" />
+    <ClInclude Include="BSplineCurve.h" />
+    <ClInclude Include="Conics.h" />
     <ClInclude Include="CurveList.h" />
+    <ClInclude Include="NurbsCurve.h" />
     <ClInclude Include="Transform2D.h" />
     <ClInclude Include="Polygon2D.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Bezier.cpp" />
+    <ClCompile Include="BSplineCurve.cpp" />
+    <ClCompile Include="Conics.cpp" />
     <ClCompile Include="CurveList.cpp" />
+    <ClCompile Include="NurbsCurve.cpp" />
     <ClCompile Include="Transform2D.cpp" />
     <ClCompile Include="Polygon2D.cpp" />
   </ItemGroup>

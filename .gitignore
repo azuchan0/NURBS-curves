@@ -363,3 +363,6 @@ MigrationBackup/
 FodyWeavers.xsd
 # ImGui window layout (generated at runtime)
 imgui.ini
+
+# vcpkg installed packages
+vcpkg_installed/

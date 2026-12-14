@@ -5,9 +5,10 @@ CurveList::~CurveList()
 	Clear();
 }
 
-CurveNode* CurveList::PushBack()
+CurveNode* CurveList::PushBack(std::unique_ptr<NurbsCurve> curve)
 {
 	CurveNode* node = new CurveNode();
+	node->curve = std::move(curve);
 	if (m_tail) {
 		m_tail->next = node;
 		node->prev = m_tail;
@@ -16,8 +17,28 @@ CurveNode* CurveList::PushBack()
 	else {
 		m_head = m_tail = node;
 	}
-	m_size++;
+	++m_size;
 	return node;
+}
+
+CurveNode* CurveList::PushBack()
+{
+	return PushBackBezier();
+}
+
+CurveNode* CurveList::PushBackBezier()
+{
+	return PushBack(std::make_unique<BezierCurve>());
+}
+
+CurveNode* CurveList::PushBackBSpline(int degree, KnotMode mode)
+{
+	return PushBack(std::make_unique<BSplineCurve>(degree, mode));
+}
+
+CurveNode* CurveList::PushBackNurbs(int degree, KnotMode mode)
+{
+	return PushBack(std::make_unique<NurbsCurve>(degree, mode));
 }
 
 void CurveList::Clear()
@@ -50,4 +71,3 @@ void CurveList::Remove(CurveNode* node)
 	delete node;
 	--m_size;
 }
-
