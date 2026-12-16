@@ -3,6 +3,8 @@
     "glm",
     "glfw3",
     "glad",
+    "lua",
+    "sol2",
     {
       "name": "imgui",
       "features": [

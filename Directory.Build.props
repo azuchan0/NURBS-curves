@@ -17,14 +17,14 @@
   <ItemDefinitionGroup Condition="'$(Platform)' == 'x64' AND '$(Configuration)' == 'Debug' AND '$(MSBuildProjectName)' == 'OpenGL Renderer' AND Exists('$(LocalVcpkgDir)debug\lib\')">
     <Link>
       <AdditionalLibraryDirectories>$(LocalVcpkgDir)debug\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>glad.lib;glfw3dll.lib;glm.lib;imguid.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>glad.lib;glfw3dll.lib;glm.lib;imguid.lib;lua.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
 
   <ItemDefinitionGroup Condition="'$(Platform)' == 'x64' AND '$(Configuration)' == 'Release' AND '$(MSBuildProjectName)' == 'OpenGL Renderer' AND Exists('$(LocalVcpkgDir)lib\')">
     <Link>
       <AdditionalLibraryDirectories>$(LocalVcpkgDir)lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>glad.lib;glfw3dll.lib;glm.lib;imgui.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>glad.lib;glfw3dll.lib;glm.lib;imgui.lib;lua.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
 </Project>

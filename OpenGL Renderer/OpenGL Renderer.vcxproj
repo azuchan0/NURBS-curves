@@ -152,13 +152,34 @@
     <ClCompile Include="LineRenderer.cpp" />
     <ClCompile Include="Cursors.cpp" />
     <ClCompile Include="Gizmo.cpp" />
+    <ClCompile Include="Editor.cpp" />
+    <ClCompile Include="ScriptEngine.cpp" />
+    <ClCompile Include="Input.cpp" />
+    <ClCompile Include="SceneRenderer.cpp" />
+    <ClCompile Include="EditorUI.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="LineRenderer.h" />
     <ClInclude Include="Camera2D.h" />
     <ClInclude Include="Cursors.h" />
     <ClInclude Include="Gizmo.h" />
+    <ClInclude Include="Editor.h" />
+    <ClInclude Include="ScriptEngine.h" />
+    <ClInclude Include="Input.h" />
+    <ClInclude Include="SceneRenderer.h" />
+    <ClInclude Include="EditorUI.h" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="scripts\input.lua" />
+    <None Include="scripts\demos.lua" />
+  </ItemGroup>
+  <!-- Copy the Lua scripts next to the executable -->
+  <Target Name="CopyLuaScripts" AfterTargets="Build">
+    <ItemGroup>
+      <_LuaScripts Include="$(ProjectDir)scripts\**\*.lua" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_LuaScripts)" DestinationFolder="$(OutDir)scripts\%(RecursiveDir)" SkipUnchangedFiles="true" />
+  </Target>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
