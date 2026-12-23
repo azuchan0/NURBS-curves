@@ -149,7 +149,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="app.cpp" />
-    <ClCompile Include="LineRenderer.cpp" />
+    <ClCompile Include="GLLineRenderer.cpp" />
     <ClCompile Include="Cursors.cpp" />
     <ClCompile Include="Gizmo.cpp" />
     <ClCompile Include="Editor.cpp" />
@@ -160,6 +160,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="LineRenderer.h" />
+    <ClInclude Include="GLLineRenderer.h" />
     <ClInclude Include="Camera2D.h" />
     <ClInclude Include="Cursors.h" />
     <ClInclude Include="Gizmo.h" />

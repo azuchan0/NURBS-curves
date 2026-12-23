@@ -8,8 +8,7 @@ struct CurveNode;
 class SceneRenderer
 {
 public:
-	bool Init();
-	void Shutdown();
+	explicit SceneRenderer(LineRenderer& lines) : m_lines(lines) {}
 
 	// Returns the curve evaluation time in microseconds
 	double Draw(Editor& ed, const HoverInfo& hover, int framebufferW, int framebufferH);
@@ -22,5 +21,5 @@ private:
 	void   DrawClipWindow(Editor& ed);
 	void   DrawGizmo(Editor& ed, const HoverInfo& hover);
 
-	LineRenderer m_lines;
+	LineRenderer& m_lines;
 };

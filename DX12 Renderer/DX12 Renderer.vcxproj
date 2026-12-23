@@ -71,6 +71,10 @@
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
+  <!-- Run from the shared folder so F5 in the editor reloads the original Lua scripts -->
+  <PropertyGroup>
+    <LocalDebuggerWorkingDirectory>$(SolutionDir)OpenGL Renderer</LocalDebuggerWorkingDirectory>
+  </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
@@ -78,7 +82,7 @@
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(SolutionDir)Math;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Math;$(SolutionDir)OpenGL Renderer;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -97,7 +101,7 @@
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(SolutionDir)Math;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Math;$(SolutionDir)OpenGL Renderer;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -114,7 +118,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(SolutionDir)Math;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Math;$(SolutionDir)OpenGL Renderer;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -133,7 +137,7 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(SolutionDir)Math;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Math;$(SolutionDir)OpenGL Renderer;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -149,8 +153,46 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Source.cpp" />
+    <ClCompile Include="app.cpp" />
+    <ClCompile Include="Dx12Context.cpp" />
+    <ClCompile Include="Dx12LineRenderer.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Dx12Context.h" />
+    <ClInclude Include="Dx12LineRenderer.h" />
+  </ItemGroup>
+  <!-- Editor shared with the OpenGL renderer -->
+  <ItemGroup>
+    <ClCompile Include="..\OpenGL Renderer\Cursors.cpp" />
+    <ClCompile Include="..\OpenGL Renderer\Gizmo.cpp" />
+    <ClCompile Include="..\OpenGL Renderer\Editor.cpp" />
+    <ClCompile Include="..\OpenGL Renderer\ScriptEngine.cpp" />
+    <ClCompile Include="..\OpenGL Renderer\Input.cpp" />
+    <ClCompile Include="..\OpenGL Renderer\SceneRenderer.cpp" />
+    <ClCompile Include="..\OpenGL Renderer\EditorUI.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\OpenGL Renderer\LineRenderer.h" />
+    <ClInclude Include="..\OpenGL Renderer\Camera2D.h" />
+    <ClInclude Include="..\OpenGL Renderer\Cursors.h" />
+    <ClInclude Include="..\OpenGL Renderer\Gizmo.h" />
+    <ClInclude Include="..\OpenGL Renderer\Editor.h" />
+    <ClInclude Include="..\OpenGL Renderer\ScriptEngine.h" />
+    <ClInclude Include="..\OpenGL Renderer\Input.h" />
+    <ClInclude Include="..\OpenGL Renderer\SceneRenderer.h" />
+    <ClInclude Include="..\OpenGL Renderer\EditorUI.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\OpenGL Renderer\scripts\input.lua" />
+    <None Include="..\OpenGL Renderer\scripts\demos.lua" />
+  </ItemGroup>
+  <!-- Copy the Lua scripts next to the executable -->
+  <Target Name="CopyLuaScripts" AfterTargets="Build">
+    <ItemGroup>
+      <_LuaScripts Include="$(SolutionDir)OpenGL Renderer\scripts\**\*.lua" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_LuaScripts)" DestinationFolder="$(OutDir)scripts\%(RecursiveDir)" SkipUnchangedFiles="true" />
+  </Target>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

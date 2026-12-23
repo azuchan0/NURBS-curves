@@ -13,10 +13,83 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="Editeur partagé">
+      <UniqueIdentifier>{5d0b6a53-3f0e-4c0b-9a55-6c1f6d2f7b21}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Source.cpp">
+    <ClCompile Include="app.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
+    <ClCompile Include="Dx12Context.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Dx12LineRenderer.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\OpenGL Renderer\Cursors.cpp">
+      <Filter>Editeur partagé</Filter>
+    </ClCompile>
+    <ClCompile Include="..\OpenGL Renderer\Gizmo.cpp">
+      <Filter>Editeur partagé</Filter>
+    </ClCompile>
+    <ClCompile Include="..\OpenGL Renderer\Editor.cpp">
+      <Filter>Editeur partagé</Filter>
+    </ClCompile>
+    <ClCompile Include="..\OpenGL Renderer\ScriptEngine.cpp">
+      <Filter>Editeur partagé</Filter>
+    </ClCompile>
+    <ClCompile Include="..\OpenGL Renderer\Input.cpp">
+      <Filter>Editeur partagé</Filter>
+    </ClCompile>
+    <ClCompile Include="..\OpenGL Renderer\SceneRenderer.cpp">
+      <Filter>Editeur partagé</Filter>
+    </ClCompile>
+    <ClCompile Include="..\OpenGL Renderer\EditorUI.cpp">
+      <Filter>Editeur partagé</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Dx12Context.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="Dx12LineRenderer.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="..\OpenGL Renderer\LineRenderer.h">
+      <Filter>Editeur partagé</Filter>
+    </ClInclude>
+    <ClInclude Include="..\OpenGL Renderer\Camera2D.h">
+      <Filter>Editeur partagé</Filter>
+    </ClInclude>
+    <ClInclude Include="..\OpenGL Renderer\Cursors.h">
+      <Filter>Editeur partagé</Filter>
+    </ClInclude>
+    <ClInclude Include="..\OpenGL Renderer\Gizmo.h">
+      <Filter>Editeur partagé</Filter>
+    </ClInclude>
+    <ClInclude Include="..\OpenGL Renderer\Editor.h">
+      <Filter>Editeur partagé</Filter>
+    </ClInclude>
+    <ClInclude Include="..\OpenGL Renderer\ScriptEngine.h">
+      <Filter>Editeur partagé</Filter>
+    </ClInclude>
+    <ClInclude Include="..\OpenGL Renderer\Input.h">
+      <Filter>Editeur partagé</Filter>
+    </ClInclude>
+    <ClInclude Include="..\OpenGL Renderer\SceneRenderer.h">
+      <Filter>Editeur partagé</Filter>
+    </ClInclude>
+    <ClInclude Include="..\OpenGL Renderer\EditorUI.h">
+      <Filter>Editeur partagé</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\OpenGL Renderer\scripts\input.lua">
+      <Filter>Editeur partagé</Filter>
+    </None>
+    <None Include="..\OpenGL Renderer\scripts\demos.lua">
+      <Filter>Editeur partagé</Filter>
+    </None>
   </ItemGroup>
 </Project>

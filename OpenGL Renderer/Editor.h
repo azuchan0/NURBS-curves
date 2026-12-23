@@ -14,7 +14,7 @@ constexpr float kStatusBarHeight = 28.0f;
 constexpr float kPickRadius      = 8.0f;
 constexpr float kGizmoPadding    = 12.0f;
 
-// Editor state and editing actions (no ImGui, no OpenGL)
+// Editor state and editing actions (no ImGui, no graphics API)
 struct Editor
 {
 	CurveList  curves;

@@ -1,4 +1,4 @@
-#include "LineRenderer.h"
+#include "GLLineRenderer.h"
 #include <glm/gtc/type_ptr.hpp>
 #include <iostream>
 
@@ -18,7 +18,7 @@ out vec4 FragColor;
 void main() { FragColor = vec4(uColor, 1.0); }
 )";
 
-bool LineRenderer::Init() {
+bool GLLineRenderer::Init() {
 	GLuint vertexShader = glCreateShader(GL_VERTEX_SHADER);
 	glShaderSource(vertexShader, 1, &kVertexSrc, nullptr);
 	glCompileShader(vertexShader);
@@ -35,11 +35,11 @@ bool LineRenderer::Init() {
 	m_colorLoc = glGetUniformLocation(m_program, "uColor");
 	glGenVertexArrays(1, &m_vao);
 	glGenBuffers(1, &m_vbo);
-	glPointSize(7.0f);   // GL_POINTS are 1 pixel by default: too small to see and click
+	glPointSize(kPointSize);
 	return true;
 }
 
-void  LineRenderer::Shutdown() {
+void  GLLineRenderer::Shutdown() {
 	if (m_vbo) glDeleteBuffers(1, &m_vbo);
 	if (m_vao) glDeleteVertexArrays(1, &m_vao);
 	if (m_program) glDeleteProgram(m_program);
@@ -48,12 +48,27 @@ void  LineRenderer::Shutdown() {
 	m_program = 0;
 }
 
-void LineRenderer::SetProjection(const glm::mat4& proj) {
+void GLLineRenderer::BeginFrame(int framebufferW, int framebufferH) {
+	glViewport(0, 0, framebufferW, framebufferH);
+	glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+	glClear(GL_COLOR_BUFFER_BIT);
+}
+
+void GLLineRenderer::SetProjection(const glm::mat4& proj) {
 	glUseProgram(m_program);
 	glUniformMatrix4fv(m_projLoc, 1, GL_FALSE, glm::value_ptr(proj));
 }
 
-void LineRenderer::Draw(const std::vector<glm::vec2>& points, GLenum mode, const glm::vec3& color) {
+static GLenum ToGL(Primitive primitive) {
+	switch (primitive) {
+	case Primitive::Points:    return GL_POINTS;
+	case Primitive::Lines:     return GL_LINES;
+	case Primitive::LineStrip: return GL_LINE_STRIP;
+	default:                   return GL_LINE_LOOP;
+	}
+}
+
+void GLLineRenderer::Draw(const std::vector<glm::vec2>& points, Primitive primitive, const glm::vec3& color) {
 	if (points.empty()) return;
 	glUseProgram(m_program);
 	glUniform3fv(m_colorLoc, 1, glm::value_ptr(color));
@@ -62,7 +77,7 @@ void LineRenderer::Draw(const std::vector<glm::vec2>& points, GLenum mode, const
 	glBufferData(GL_ARRAY_BUFFER, points.size() * sizeof(glm::vec2), points.data(), GL_DYNAMIC_DRAW);
 	glEnableVertexAttribArray(0);
 	glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, sizeof(glm::vec2), (void*)0);
-	glDrawArrays(mode, 0, static_cast<GLsizei>(points.size()));
+	glDrawArrays(ToGL(primitive), 0, static_cast<GLsizei>(points.size()));
 }
 
 

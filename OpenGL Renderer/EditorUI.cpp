@@ -4,8 +4,6 @@
 #include <string>
 #include <glm/gtc/matrix_transform.hpp>
 #include <imgui.h>
-#include <imgui_impl_glfw.h>
-#include <imgui_impl_opengl3.h>
 #include "Editor.h"
 #include "ScriptEngine.h"
 #include "Conics.h"
@@ -546,7 +544,7 @@ static void DrawStatusBar(const Editor& ed, const HoverInfo& hover, double evalM
 
 namespace EditorUI
 {
-	void Init(GLFWwindow* window)
+	void Init()
 	{
 		IMGUI_CHECKVERSION();
 		ImGui::CreateContext();
@@ -559,34 +557,16 @@ namespace EditorUI
 		style.WindowRounding = 0.0f;
 		style.FramePadding = ImVec2(8.0f, 4.0f);
 		style.ItemSpacing = ImVec2(8.0f, 6.0f);
-
-		ImGui_ImplGlfw_InitForOpenGL(window, true);
-		ImGui_ImplOpenGL3_Init("#version 330");
 	}
 
 	void Shutdown()
 	{
-		ImGui_ImplOpenGL3_Shutdown();
-		ImGui_ImplGlfw_Shutdown();
 		ImGui::DestroyContext();
-	}
-
-	void BeginFrame()
-	{
-		ImGui_ImplOpenGL3_NewFrame();
-		ImGui_ImplGlfw_NewFrame();
-		ImGui::NewFrame();
 	}
 
 	void Draw(Editor& ed, const HoverInfo& hover, double evalMicroseconds)
 	{
 		DrawSidebar(ed, evalMicroseconds);
 		DrawStatusBar(ed, hover, evalMicroseconds);
-	}
-
-	void EndFrame()
-	{
-		ImGui::Render();
-		ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 	}
 }

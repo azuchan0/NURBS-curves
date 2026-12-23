@@ -8,14 +8,9 @@
 #include "Editor.h"
 #include "Polygon2D.h"
 
-bool SceneRenderer::Init()     { return m_lines.Init(); }
-void SceneRenderer::Shutdown() { m_lines.Shutdown(); }
-
 double SceneRenderer::Draw(Editor& ed, const HoverInfo& hover, int framebufferW, int framebufferH)
 {
-	glViewport(0, 0, framebufferW, framebufferH);
-	glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
-	glClear(GL_COLOR_BUFFER_BIT);
+	m_lines.BeginFrame(framebufferW, framebufferH);
 
 	// Y down like the mouse
 	m_lines.SetProjection(glm::ortho(0.0f, ed.windowSize.x, ed.windowSize.y, 0.0f) * ed.camera.ViewMatrix());
@@ -25,7 +20,7 @@ double SceneRenderer::Draw(Editor& ed, const HoverInfo& hover, int framebufferW,
 		totalUs += DrawCurve(ed, n);
 
 	if (ed.showHulls) DrawConvexHulls(ed);
-	m_lines.Draw(ed.intersections, GL_POINTS, { 1.0f, 1.0f, 1.0f });
+	m_lines.Draw(ed.intersections, Primitive::Points, { 1.0f, 1.0f, 1.0f });
 	if (ed.clipEnabled || ed.editWindow) DrawClipWindow(ed);
 	if (ed.HasGizmo()) DrawGizmo(ed, hover);
 
@@ -52,7 +47,7 @@ double SceneRenderer::DrawCurve(Editor& ed, CurveNode* node)
 		polygon.assign(curve.begin(), curve.end() - 1);
 		if (clipped) polygon = Polygon2D::ClipSutherlandHodgman(polygon, ed.clipWindow);
 		if (ed.fillEnabled)
-			m_lines.Draw(Polygon2D::ScanlineFill(polygon, pixel), GL_LINES,
+			m_lines.Draw(Polygon2D::ScanlineFill(polygon, pixel), Primitive::Lines,
 				isSelected ? glm::vec3(0.1f, 0.3f, 0.45f) : glm::vec3(0.08f, 0.18f, 0.25f));
 	}
 
@@ -66,11 +61,11 @@ double SceneRenderer::DrawCurve(Editor& ed, CurveNode* node)
 	}
 
 	if (clipped) {
-		m_lines.Draw(curve, GL_LINE_STRIP, { 0.2f, 0.2f, 0.25f });   // outside the window
-		m_lines.Draw(polygon, GL_LINE_LOOP, color);
+		m_lines.Draw(curve, Primitive::LineStrip, { 0.2f, 0.2f, 0.25f });   // outside the window
+		m_lines.Draw(polygon, Primitive::LineLoop, color);
 	}
 	else {
-		m_lines.Draw(curve, GL_LINE_STRIP, color);
+		m_lines.Draw(curve, Primitive::LineStrip, color);
 	}
 
 	// Recomputed p+1 spans in green
@@ -78,7 +73,7 @@ double SceneRenderer::DrawCurve(Editor& ed, CurveNode* node)
 	if (isSelected && ed.highlightLocalSpans && st.wasPartial &&
 		st.sampleStart >= 0 && st.sampleEnd >= st.sampleStart && st.sampleEnd < (int)curve.size()) {
 		std::vector<glm::vec2> slice(curve.begin() + st.sampleStart, curve.begin() + st.sampleEnd + 1);
-		m_lines.Draw(slice, GL_LINE_STRIP, { 0.25f, 1.0f, 0.45f });
+		m_lines.Draw(slice, Primitive::LineStrip, { 0.25f, 1.0f, 0.45f });
 	}
 
 	return st.microseconds;
@@ -87,19 +82,19 @@ double SceneRenderer::DrawCurve(Editor& ed, CurveNode* node)
 void SceneRenderer::DrawControlPolygon(Editor& ed, CurveNode* node)
 {
 	const auto& ctrl = node->curve->controlPoints;
-	m_lines.Draw(ctrl, GL_LINE_STRIP, { 0.5f, 0.5f, 0.5f });
-	m_lines.Draw(ctrl, GL_POINTS, { 1.0f, 0.8f, 0.2f });
+	m_lines.Draw(ctrl, Primitive::LineStrip, { 0.5f, 0.5f, 0.5f });
+	m_lines.Draw(ctrl, Primitive::Points, { 1.0f, 0.8f, 0.2f });
 
 	std::vector<glm::vec2> picked;
 	for (int i : ed.selectedPoints)
 		if (i >= 0 && i < (int)ctrl.size()) picked.push_back(ctrl[i]);
-	m_lines.Draw(picked, GL_POINTS, { 1.0f, 0.2f, 0.2f });
+	m_lines.Draw(picked, Primitive::Points, { 1.0f, 0.2f, 0.2f });
 
 	BezierCurve* bc = AsBezier(node);
 	if (bc && AsBezier(node->prev) && bc->continuity >= 0) {
 		int forced = std::min((int)ctrl.size(), bc->continuity + 1);
 		std::vector<glm::vec2> joined(ctrl.begin(), ctrl.begin() + forced);
-		m_lines.Draw(joined, GL_POINTS, { 0.8f, 0.3f, 1.0f });   // set by the join
+		m_lines.Draw(joined, Primitive::Points, { 0.8f, 0.3f, 1.0f });   // set by the join
 	}
 
 	DrawPointLabels(ed, node);
@@ -139,15 +134,15 @@ void SceneRenderer::DrawPointLabels(Editor& ed, CurveNode* node)
 void SceneRenderer::DrawConvexHulls(Editor& ed)
 {
 	for (CurveNode* n = ed.curves.Head(); n; n = n->next)
-		m_lines.Draw(Polygon2D::ConvexHullJarvis(n->curve->controlPoints), GL_LINE_LOOP,
+		m_lines.Draw(Polygon2D::ConvexHullJarvis(n->curve->controlPoints), Primitive::LineLoop,
 			n == ed.selected ? glm::vec3(1.0f, 0.55f, 0.2f) : glm::vec3(0.55f, 0.35f, 0.15f));
 }
 
 void SceneRenderer::DrawClipWindow(Editor& ed)
 {
 	glm::vec3 color = ed.WindowIsValid() ? glm::vec3(0.3f, 0.9f, 0.4f) : glm::vec3(1.0f, 0.4f, 0.3f);
-	m_lines.Draw(ed.clipWindow, ed.editWindow ? GL_LINE_STRIP : GL_LINE_LOOP, color);
-	m_lines.Draw(ed.clipWindow, GL_POINTS, color);
+	m_lines.Draw(ed.clipWindow, ed.editWindow ? Primitive::LineStrip : Primitive::LineLoop, color);
+	m_lines.Draw(ed.clipWindow, Primitive::Points, color);
 }
 
 void SceneRenderer::DrawGizmo(Editor& ed, const HoverInfo& hover)
@@ -161,7 +156,7 @@ void SceneRenderer::DrawGizmo(Editor& ed, const HoverInfo& hover)
 	GizmoHandle lit = Input::CurrentAction() == DragAction::Gizmo ? Input::ActiveHandle() : hover.handle;
 	Gizmo::AppendHandle(lit, box, pixel, highlight);
 
-	m_lines.Draw(frame, GL_LINES, { 0.35f, 0.45f, 0.6f });
-	m_lines.Draw(handles, GL_LINES, { 0.9f, 0.9f, 0.9f });
-	m_lines.Draw(highlight, GL_LINES, { 1.0f, 0.8f, 0.2f });
+	m_lines.Draw(frame, Primitive::Lines, { 0.35f, 0.45f, 0.6f });
+	m_lines.Draw(handles, Primitive::Lines, { 0.9f, 0.9f, 0.9f });
+	m_lines.Draw(highlight, Primitive::Lines, { 1.0f, 0.8f, 0.2f });
 }

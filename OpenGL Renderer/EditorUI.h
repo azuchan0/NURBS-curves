@@ -1,15 +1,13 @@
 #pragma once
 #include "Input.h"
 
-struct GLFWwindow;
 struct Editor;
 
+// The app owns the ImGui platform/renderer backends (OpenGL or DirectX 12)
 namespace EditorUI
 {
-	void Init(GLFWwindow* window);   // after Input::Install
-	void Shutdown();
+	void Init();       // before the ImGui backends
+	void Shutdown();   // after the ImGui backends
 
-	void BeginFrame();
 	void Draw(Editor& ed, const HoverInfo& hover, double evalMicroseconds);
-	void EndFrame();
 }
